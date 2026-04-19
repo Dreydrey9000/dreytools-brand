@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0908">
+<title>One-Person Software — Brand</title>
+<meta name="description" content="Brand tokens + motion injector for the One-Person Software suite.">
+<link rel="stylesheet" href="/brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100dvh; }
+  body {
+    font-family: var(--ops-font-sans);
+    background: var(--ops-bg);
+    color: var(--ops-text);
+    line-height: 1.55;
+    padding: calc(var(--ops-safe-top) + 56px) 24px calc(var(--ops-safe-bottom) + 60px);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; position: relative; z-index: 10; }
+
+  header { margin-bottom: 72px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--ops-font-mono);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ops-cyan);
+    padding: 7px 14px; border-radius: 4px;
+    background: rgba(34, 211, 238, 0.06);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(40px, 6.5vw, 64px);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    margin-bottom: 16px;
+  }
+  h1 .accent { color: var(--ops-cyan); }
+  .lede {
+    font-size: clamp(16px, 2vw, 18px);
+    color: var(--ops-text-dim);
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+  .lede b { color: var(--ops-text); font-weight: 600; }
+
+  section {
+    padding: 40px 0;
+    border-top: 1px solid var(--ops-line);
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  h2 span {
+    font-size: 12px;
+    color: var(--ops-text-muted);
+    font-family: var(--ops-font-mono);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* COPY SNIPPET */
+  .snippet {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--ops-bg-1);
+    border: 1px solid var(--ops-line);
+    border-radius: var(--ops-r-md);
+    padding: 14px 16px;
+    font-family: var(--ops-font-mono);
+    font-size: 13px;
+    color: var(--ops-cyan);
+    overflow-x: auto;
+    white-space: pre;
+    position: relative;
+  }
+  .snippet .copy-btn {
+    margin-left: auto; flex-shrink: 0;
+    background: var(--ops-bg-2);
+    border: 1px solid var(--ops-line-hot);
+    color: var(--ops-text-dim);
+    padding: 5px 10px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: var(--ops-r-sm);
+    cursor: pointer;
+    font-family: var(--ops-font-sans);
+    transition: all var(--ops-t-fast);
+  }
+  .snippet .copy-btn:hover { color: var(--ops-cyan); border-color: var(--ops-cyan); }
+  .snippet .copy-btn.copied { color: var(--ops-green); border-color: var(--ops-green); }
+
+  /* COLOR GRID */
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .swatch {
+    background: var(--ops-bg-1);
+    border: 1px solid var(--ops-line);
+    border-radius: var(--ops-r-md);
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .swatch-chip {
+    height: 48px; border-radius: var(--ops-r-sm);
+    border: 1px solid var(--ops-line);
+  }
+  .swatch-name {
+    font-family: var(--ops-font-mono);
+    font-size: 12px; color: var(--ops-text);
+    font-weight: 700;
+  }
+  .swatch-val {
+    font-family: var(--ops-font-mono);
+    font-size: 11px; color: var(--ops-text-muted);
+  }
+
+  /* TYPE SPECIMENS */
+  .type-specimens { display: flex; flex-direction: column; gap: 20px; }
+  .spec {
+    padding: 16px;
+    background: var(--ops-bg-1);
+    border: 1px solid var(--ops-line);
+    border-radius: var(--ops-r-md);
+  }
+  .spec-label {
+    font-family: var(--ops-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ops-text-muted);
+    margin-bottom: 8px;
+  }
+
+  /* TOOLS GRID */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .tool-link {
+    display: flex;
+    align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--ops-bg-1);
+    border: 1px solid var(--ops-line);
+    border-radius: var(--ops-r-md);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--ops-t-fast);
+    font-family: var(--ops-font-mono);
+    font-size: 13px;
+  }
+  .tool-link:hover {
+    border-color: var(--ops-cyan);
+    color: var(--ops-cyan);
+    background: rgba(34, 211, 238, 0.04);
+  }
+
+  footer {
+    margin-top: 80px; padding-top: 32px;
+    border-top: 1px solid var(--ops-line);
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    font-family: var(--ops-font-mono);
+    font-size: 11px; color: var(--ops-text-muted);
+    letter-spacing: 0.08em;
+  }
+  footer a { color: var(--ops-cyan); text-decoration: none; }
+  footer b { color: var(--ops-text); font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="ops-pulse"></span>Brand · v1</div>
+    <h1>One-Person Software.<br><span class="accent">In one file.</span></h1>
+    <p class="lede">Drop <b>one script tag</b> or <b>one stylesheet link</b> into any dreytools app and it picks up the full brand — colors, motion, type. No build step. No framework lock-in.</p>
+  </header>
+
+  <section>
+    <h2>Motion injector <span>3KB · zero deps</span></h2>
+    <p style="color: var(--ops-text-dim); font-size: 14px; margin-bottom: 16px;">Adds animated aurora background, canvas particle field, and cursor-reactive glow. Respects <code style="font-family:var(--ops-font-mono); color:var(--ops-text)">prefers-reduced-motion</code>.</p>
+    <div class="snippet">
+      <span id="snip-js">&lt;script src="https://brand.dreytools.com/ops.js"&gt;&lt;/script&gt;</span>
+      <button class="copy-btn" data-copy="snip-js" type="button">Copy</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Brand tokens (CSS) <span>color · type · spacing</span></h2>
+    <p style="color: var(--ops-text-dim); font-size: 14px; margin-bottom: 16px;">CSS custom properties prefixed with <code style="font-family:var(--ops-font-mono); color:var(--ops-text)">--ops-*</code>. One edit here propagates to every app.</p>
+    <div class="snippet">
+      <span id="snip-css">&lt;link rel="stylesheet" href="https://brand.dreytools.com/brand.css"&gt;</span>
+      <button class="copy-btn" data-copy="snip-css" type="button">Copy</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colors <span>use var(--ops-*)</span></h2>
+    <div class="colors">
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-bg);"></div><div class="swatch-name">--ops-bg</div><div class="swatch-val">#0a0908</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-bg-1);"></div><div class="swatch-name">--ops-bg-1</div><div class="swatch-val">#14110e</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-bg-2);"></div><div class="swatch-name">--ops-bg-2</div><div class="swatch-val">#1c1815</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-text);"></div><div class="swatch-name">--ops-text</div><div class="swatch-val">#f5ead9</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-cyan);"></div><div class="swatch-name">--ops-cyan</div><div class="swatch-val">#22d3ee</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-amber);"></div><div class="swatch-name">--ops-amber</div><div class="swatch-val">#f59e0b</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-green);"></div><div class="swatch-name">--ops-green</div><div class="swatch-val">#10b981</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-pink);"></div><div class="swatch-name">--ops-pink</div><div class="swatch-val">#ec4899</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ops-violet);"></div><div class="swatch-name">--ops-violet</div><div class="swatch-val">#a78bfa</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography <span>system stack · no web-font dep</span></h2>
+    <div class="type-specimens">
+      <div class="spec">
+        <div class="spec-label">Display · h1 · 64px · weight 900</div>
+        <div style="font-size: 64px; font-weight: 900; letter-spacing: -0.035em; line-height: 1;">Ship fast.</div>
+      </div>
+      <div class="spec">
+        <div class="spec-label">Heading · h2 · 24px · weight 800</div>
+        <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">One brain. Eleven tools.</div>
+      </div>
+      <div class="spec">
+        <div class="spec-label">Body · 15px · weight 400</div>
+        <div style="font-size: 15px; color: var(--ops-text-dim);">Bloated SaaS is for bloated teams. Eleven tools built on vanilla HTML, each shipping in a day.</div>
+      </div>
+      <div class="spec">
+        <div class="spec-label">Monospace · 11px · weight 700 · uppercase · 0.14em tracking</div>
+        <div style="font-family: var(--ops-font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ops-text-muted);">Metadata · eyebrows · captions</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Manifesto <span>the 4 anti-rules</span></h2>
+    <div class="colors" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      <div class="swatch" style="border-left: 2px solid var(--ops-cyan);">
+        <div class="swatch-name"><b>No tiers.</b></div>
+        <div class="swatch-val" style="color:var(--ops-text-dim); font-family:var(--ops-font-sans); font-size:13px;">One price or free.</div>
+      </div>
+      <div class="swatch" style="border-left: 2px solid var(--ops-cyan);">
+        <div class="swatch-name"><b>No fluff.</b></div>
+        <div class="swatch-val" style="color:var(--ops-text-dim); font-family:var(--ops-font-sans); font-size:13px;">Every line earns its place.</div>
+      </div>
+      <div class="swatch" style="border-left: 2px solid var(--ops-cyan);">
+        <div class="swatch-name"><b>No lock-in.</b></div>
+        <div class="swatch-val" style="color:var(--ops-text-dim); font-family:var(--ops-font-sans); font-size:13px;">All repos public.</div>
+      </div>
+      <div class="swatch" style="border-left: 2px solid var(--ops-cyan);">
+        <div class="swatch-name"><b>No team.</b></div>
+        <div class="swatch-val" style="color:var(--ops-text-dim); font-family:var(--ops-font-sans); font-size:13px;">Just drey.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>All 11 tools <span>live subdomains</span></h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="https://showcase.dreytools.com" target="_blank" rel="noopener">showcase →</a>
+      <a class="tool-link" href="https://player.dreytools.com" target="_blank" rel="noopener">player →</a>
+      <a class="tool-link" href="https://weather.dreytools.com" target="_blank" rel="noopener">weather →</a>
+      <a class="tool-link" href="https://chat.dreytools.com" target="_blank" rel="noopener">chat →</a>
+      <a class="tool-link" href="https://contact.dreytools.com" target="_blank" rel="noopener">contact →</a>
+      <a class="tool-link" href="https://templates.dreytools.com" target="_blank" rel="noopener">templates →</a>
+      <a class="tool-link" href="https://scheduling.dreytools.com" target="_blank" rel="noopener">scheduling →</a>
+      <a class="tool-link" href="https://tasks.dreytools.com" target="_blank" rel="noopener">tasks →</a>
+      <a class="tool-link" href="https://admin.dreytools.com" target="_blank" rel="noopener">admin →</a>
+      <a class="tool-link" href="https://product.dreytools.com" target="_blank" rel="noopener">product →</a>
+      <a class="tool-link" href="https://dashboard.dreytools.com/demo" target="_blank" rel="noopener">dashboard →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>One-Person Software</b> · built by <a href="https://drdrey.com">drey</a> · <a href="https://github.com/Dreydrey9000" target="_blank" rel="noopener">github</a></span>
+    <span>brand v1 · <a href="https://showcase.dreytools.com">back to showcase</a></span>
+  </footer>
+
+</div>
+
+<!-- Motion background via self-hosted script -->
+<script src="/ops.js"></script>
+
+<script>
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copy;
+      const text = document.getElementById(targetId)?.textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+      } catch (e) { /* noop */ }
+    });
+  });
+</script>
+</body>
+</html>
